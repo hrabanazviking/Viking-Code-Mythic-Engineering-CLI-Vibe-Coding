@@ -154,3 +154,20 @@ Default branch `development` at [`a4d1f7ec3f3d`](https://github.com/hrabanazviki
 6. RuneIntent.update: define an explicit policy for turn-count rollback after loading an older checkpoint, preventing a previous later draw timestamp from postponing the next draw indefinitely; test synthetic turn sequences 12, 3, 4, 6.
 7. RuneIntent.to_dict/from_dict: include the configured draw interval in a versioned save format with a default for old records; round-trip an alternate interval and legacy fixture.
 8. RuneIntent.get_narrative_condition_hints: use a secondary condition-name ordering for equal absolute weights, providing reproducible narrative hints without changing symbolic calculations; compare two equivalent toy spread permutations.
+
+## 2026-12-28
+
+Default branch `development` at [`6800d85a665a`](https://github.com/hrabanazviking/Viking-Code-Mythic-Engineering-CLI-Vibe-Coding/tree/6800d85a665ae1d8b62f65c0caeb04bbd5c5fe69); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: mythic_vibe_cli/runtime/file_mutation_queue.py, event_bus.py, proposal history.
+
+1. mythic_vibe_cli/runtime/file_mutation_queue.py file_mutation_queue: reconcile documented arrival-order serialization with threading.Lock's unspecified waiter order; implement ticketed ordering or weaken promise explicitly; barrier-test three queued synthetic operations.
+2. mythic_vibe_cli/runtime/file_mutation_queue.py file_mutation_queue: ensure reference reservation is undone if acquisition itself raises before the yield/finally block; inject a mocked interrupted acquire and assert registry cleanup.
+3. mythic_vibe_cli/runtime/file_mutation_queue.py file_mutation_queue: detect nested same-thread acquisition of the same resolved path and fail clearly or specify reentrant behavior rather than deadlock; run a bounded synthetic nesting test.
+4. mythic_vibe_cli/runtime/file_mutation_queue.py _mutation_queue_key: cover Path.resolve exceptions under the declared path-resolution policy; exercise missing target, symlink loop and a fabricated failed resolution.
+5. mythic_vibe_cli/runtime/event_bus.py EventBusController.on: give subscriptions individual registration identities rather than remove by callable equality, allowing the same callback to be independently unsubscribed twice; test repeated/unordered unsubscribe and remaining registration.
+6. mythic_vibe_cli/runtime/event_bus.py EventBusController.emit: expose count of invoked/failed handlers as optional structured diagnostics while preserving continue-on-exception; test a failing observer followed by a successful one.
+7. mythic_vibe_cli/runtime/event_bus.py EventBusController.clear: document whether in-flight snapshots continue through clear and prove next emit sees no subscribers; test barrier blocked emission and concurrent clear.
+8. mythic_vibe_cli/runtime/event_bus.py EventBusController.emit: use an injectable error sink so traceback logging failure cannot interrupt other handlers; mock a failing diagnostic stream and successful later handler.
+
+Limitations: No repository execution or file mutation.
