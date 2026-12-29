@@ -171,3 +171,22 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: mythic_vibe_c
 8. mythic_vibe_cli/runtime/event_bus.py EventBusController.emit: use an injectable error sink so traceback logging failure cannot interrupt other handlers; mock a failing diagnostic stream and successful later handler.
 
 Limitations: No repository execution or file mutation.
+
+## 2026-12-29
+
+Default branch `development` at [`8479163751ab`](https://github.com/hrabanazviking/Viking-Code-Mythic-Engineering-CLI-Vibe-Coding/tree/8479163751abfe080248fd6858e02beef4caf664); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: cost_guard.py, plugins/circuit_breaker.py, context/file_filters.py; cumulative ledger; persistence/json_store.py.
+
+1. mythic_vibe_cli/ai/cost_guard.py _parse_cap_env: require finite positive cap and distinguish invalid configured cap from intentionally absent cap, avoiding a typo silently defeating budget policy. Test NaN, infinity, malformed and valid values.
+2. mythic_vibe_cli/ai/cost_guard.py _extract_observed_cost: reject bool, negative and nonfinite amounts from totals, documenting credit/refund treatment separately. Test artificial cost records that would otherwise distort spending.
+3. mythic_vibe_cli/ai/cost_guard.py compute_today_spend_usd: stream ledger lines rather than read/split full history; compare sum and memory scaling on small/large synthetic ledgers.
+4. mythic_vibe_cli/ai/cost_guard.py compute_today_spend_usd: expose confidence/invalid record counters and distinguish unreadable ledger from zero spend; test missing file, decode error, malformed line and valid ledger.
+5. mythic_vibe_cli/ai/cost_guard.py check_budget: validate projected cost instead of coercing invalid/negative estimates into zero; preserve unknown estimates as a distinct decision. Table-test invalid, zero and valid estimates.
+6. mythic_vibe_cli/ai/cost_guard.py check_budget: introduce a separate optional atomic reservation contract for concurrent calls under a cap, leaving pure read available for dry runs. Use synchronized fake providers to show two admissions cannot each consume the same remaining budget.
+7. mythic_vibe_cli/persistence/json_store.py FileLock.__enter__: release descriptor and remove only the just-created lock on failure writing its PID marker; simulate write failure and verify subsequent acquisition possible.
+8. mythic_vibe_cli/persistence/json_store.py FileLock.__exit__: avoid unlinking a legacy lock unless this invocation owns it, so a spurious/repeated exit cannot erase another holder's lock. Test disposable acquired/released/reacquired fake lock.
+9. mythic_vibe_cli/persistence/json_store.py JsonStateStore.backup_status: use atomic uniquely reserved backup names rather than existence-check/copy collisions across concurrent writers. Test two mocked same-timestamp copies in a temporary directory.
+10. mythic_vibe_cli/persistence/json_store.py JsonStateStore.read_payload: distinguish genuinely missing state from state that disappears between existence check and read, with a typed retry/reconciliation result. Inject a FileNotFoundError during fixture read.
+
+Limitations: Static review only; no tests executed or repository changes.
