@@ -190,3 +190,44 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: cost_gu
 10. mythic_vibe_cli/persistence/json_store.py JsonStateStore.read_payload: distinguish genuinely missing state from state that disappears between existence check and read, with a typed retry/reconciliation result. Inject a FileNotFoundError during fixture read.
 
 Limitations: Static review only; no tests executed or repository changes.
+
+
+## 2026-12-30
+
+Default branch `development` at [`48e263d560a1`](https://github.com/hrabanazviking/Viking-Code-Mythic-Engineering-CLI-Vibe-Coding/tree/48e263d560a1e28883259a4b07c441900fdb8c0f); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static source review: mythic_vibe_cli/context/visualize.py, mythic_vibe_cli/context/schema.py, mythic_vibe_cli/context/rehydrator.py; cumulative SAGA_IDEAS.md including Dec 29.
+
+1. **mythic_vibe_cli/context/visualize.py _mermaid_safe_label** — Escape quotes, line endings and delimiter-sensitive characters with format-native encoding.
+   - Payoff: Render ordinary multiline or quoted entity names correctly.
+   - Check: Golden Mermaid output and parser check on harmless fixtures.
+2. **mythic_vibe_cli/context/visualize.py render_dot** — Encode backslashes and newlines as well as quotation marks for DOT labels.
+   - Payoff: Preserve literal names and syntactic validity.
+   - Check: Graphviz parser test with synthetic paths and newlines.
+3. **mythic_vibe_cli/context/visualize.py _scope_to_node** — Deduplicate center/neighbors by ID across self-loops and multiple edge kinds.
+   - Payoff: Avoid duplicate nodes.
+   - Check: Fixture with self-loop and two relations to same neighbor.
+4. **mythic_vibe_cli/context/visualize.py _scope_to_node** — Select edges by endpoint scope through indexed store query instead of scanning all edges.
+   - Payoff: Focused rendering scales with selected subgraph.
+   - Check: Compare results and query counts on toy sparse/dense graphs.
+5. **mythic_vibe_cli/context/visualize.py render_mermaid** — Use prebuilt ID membership set rather than refetching both endpoint records per edge.
+   - Payoff: Avoid N+1 lookups.
+   - Check: Fake store counts calls while output stays equivalent.
+6. **mythic_vibe_cli/context/visualize.py render_dot** — Match Mermaid's orphan edge handling and surface skipped count in explicit diagnostic mode.
+   - Payoff: Exporters agree on graph coverage.
+   - Check: Synthetic orphan edge with both formats.
+7. **mythic_vibe_cli/context/visualize.py render_mermaid; render_dot** — Canonical sort by entity ID and edge tuple for reproducible output independent of query order.
+   - Payoff: Stable artifact diffs.
+   - Check: Shuffle fake store lists and compare bytes.
+8. **mythic_vibe_cli/context/rehydrator.py build_session_brief** — Apply recent decision sort/limit in indexed storage query rather than loading all decisions.
+   - Payoff: Bound session-start resource usage.
+   - Check: Compare selected order and rows fetched for large synthetic fixture.
+9. **mythic_vibe_cli/context/rehydrator.py build_session_brief** — Introduce explicit phase-artifact count/budget with omitted coverage metadata.
+   - Payoff: Prevents huge handoff prompt when phase has many tagged objects.
+   - Check: 1000 synthetic phase artifacts and narrow budget.
+10. **mythic_vibe_cli/context/rehydrator.py render_brief_text** — Separate entire empty graph from nonempty graph with no matching brief sections.
+   - Payoff: Avoid suggesting unnecessary rescan.
+   - Check: Fixtures with empty store and populated unrelated kind.
+
+Coverage note: Sampled source only; proposals untested, no code executed.
+
