@@ -231,3 +231,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static source
 
 Coverage note: Sampled source only; proposals untested, no code executed.
 
+
+
+## 2026-12-31
+
+Default branch `development` at [`095bdfa00a15`](https://github.com/hrabanazviking/Viking-Code-Mythic-Engineering-CLI-Vibe-Coding/tree/095bdfa00a1537c54e01b2ee2631fd1b068dc3ac); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **mythic_vibe_cli/runtime/timings.py record** — Inject a monotonic clock adapter in testable recorder object.
+   - Payoff: Deterministic timing verification without sleeps.
+   - Check: Fake clock yields exact elapsed milliseconds.
+2. **mythic_vibe_cli/runtime/timings.py record** — Create recorder scope per invocation rather than a shared module clock for interleaved operations.
+   - Payoff: Prevents unrelated timing series from contaminating measurements.
+   - Check: Interleave two synthetic recorder scopes.
+3. **mythic_vibe_cli/runtime/timings.py reset_timings** — Document enable-transition baseline and reset when timing becomes newly enabled.
+   - Payoff: First timed entry excludes entire disabled session.
+   - Check: Toggle setting with fake clock.
+4. **mythic_vibe_cli/runtime/timings.py record** — Add bounded entries and dropped-entry count for long diagnostic sessions.
+   - Payoff: Prevent retained instrumentation growth.
+   - Check: Record 1,000 mock entries at cap 10.
+5. **mythic_vibe_cli/runtime/timings.py print_timings** — Snapshot records at rendering start and expose explicit clear-after-print option.
+   - Payoff: Repeat reporting can intentionally retain or drain data.
+   - Check: Two print calls exercise each option.
+6. **mythic_vibe_cli/runtime/timings.py print_timings** — Offer machine-readable timing summary with full precision and display formatting kept separate.
+   - Payoff: Automated regressions compare elapsed values without text parsing.
+   - Check: Validate synthetic JSON and rounded text.
+7. **mythic_vibe_cli/runtime/timings.py print_timings** — Escape control characters in diagnostic labels.
+   - Payoff: Avoid broken multiline timing output.
+   - Check: Label containing newline displays on one line.
+8. **mythic_vibe_cli/runtime/source_info.py synthetic_source_info** — Validate scope and origin literal at runtime with named errors.
+   - Payoff: Invalid extension provenance is diagnosed at construction.
+   - Check: Synthetic invalid scope and origin.
+9. **mythic_vibe_cli/runtime/source_info.py SourceInfo.to_dict** — Provide schema/version-aware inverse parser with optional base directory preserved.
+   - Payoff: Round-trip provenance for persistent extension records.
+   - Check: Round-trip None and nonempty base_dir.
+10. **mythic_vibe_cli/runtime/source_info.py synthetic_source_info** — Reject empty source and path strings with specific diagnostics.
+   - Payoff: Avoid provenance records lacking attribution.
+   - Check: Valid relative path plus blank values.
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
