@@ -271,3 +271,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Valid relative path plus blank values.
 
 Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `development` at [`65e330c41669`](https://github.com/hrabanazviking/Viking-Code-Mythic-Engineering-CLI-Vibe-Coding/tree/65e330c41669fb2a35ec2ff86cb15ec32f5da600); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **mythic_vibe_cli/runtime/cross_process_lock.py cross_process_lock** — Deadline input validation: Validate finite nonnegative deadline and finite strictly positive polling interval before opening lock file.
+   - Payoff: Prevents hangs or busy looping on invalid timing settings.
+   - Check: Table-test infinities, NaN, zero poll and valid immediate deadline..
+2. **mythic_vibe_cli/runtime/cross_process_lock.py cross_process_lock** — Clock and sleeper injection: Expose test seam for deadline clock and poll sleep while preserving default monotonic behavior.
+   - Payoff: Deterministic acquisition timing regressions without real waiting.
+   - Check: Synthetic contention and fake clock advance..
+3. **mythic_vibe_cli/runtime/cross_process_lock.py cross_process_lock** — Actual wait receipt: Emit optional elapsed acquisition and attempts telemetry with no state contents.
+   - Payoff: Distinguishes lock contention from storage write latency.
+   - Check: Fake immediate and contended acquisitions..
+4. **mythic_vibe_cli/runtime/cross_process_lock.py cross_process_lock** — Explicit contention error classification: Distinguish known busy error from other OS failures in platform lock adapters.
+   - Payoff: Reports real I/O faults instead of generic timeout.
+   - Check: Mock busy versus unsupported filesystem error..
+5. **mythic_vibe_cli/runtime/cross_process_lock.py cross_process_lock** — Canonical sidecar location: Resolve/document consistent lock path policy across relative and absolute invocation before acquiring.
+   - Payoff: Makes cooperating callers agree on lock identity.
+   - Check: Two equivalent disposable path spellings..
+6. **mythic_vibe_cli/persistence/json_store.py JsonStateStore.write_state** — Version-aware compare and write: Offer expected revision/digest under same lock for read-modify-write callers.
+   - Payoff: Prevents stale state overwriting newer state.
+   - Check: Synthetic two readers and conflicting update; reject stale revision..
+7. **mythic_vibe_cli/persistence/json_store.py JsonStateStore.write_state** — Serialization validation before backup: Prepare validated serialized candidate before copying previous state.
+   - Payoff: Avoids backup creation from a write that cannot serialize.
+   - Check: Fixture invalid serializable state and unchanged backup set..
+8. **mythic_vibe_cli/persistence/json_store.py JsonStateStore.write_state** — Backup retention proposal: Provide opt-in retention count/age plan that lists eligible historical files without deleting by default.
+   - Payoff: Makes backup growth visible and controlled by operator.
+   - Check: Temporary backups with varying timestamps plus corrupt quarantines..
+9. **mythic_vibe_cli/runtime/event_bus.py EventBusController.emit** — Reentrant dispatch ordering: Document nested emit order and test it explicitly rather than treating synchronous order as obvious.
+   - Payoff: Clarifies callback-driven event sequencing.
+   - Check: Handler emits second channel; verify declared order with later outer handler..
+10. **mythic_vibe_cli/runtime/event_bus.py EventBusController.on** — Callable admission: Reject non-callable event handler at registration with typed error instead of recording an unusable subscription.
+   - Payoff: Moves extension diagnostic to setup.
+   - Check: Pass noncallable and valid callback; only latter gets registered..
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
